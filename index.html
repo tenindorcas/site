@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grain d'Or – Vente & Transformation de Céréales</title>
-  <!-- Font Awesome pour icônes -->
+  <title>Grain d'Or – Banfora, Burkina Faso</title>
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
-    /* RESET & BASE */
+    /* ===== RESET & BASE ===== */
     * {
       margin: 0;
       padding: 0;
@@ -19,6 +19,12 @@
       background: #fbf7f0;
       color: #2d2a24;
       line-height: 1.5;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     .container {
@@ -27,12 +33,15 @@
       padding: 0 20px;
     }
 
-    /* EN-TÊTE */
+    /* ===== EN-TÊTE ===== */
     header {
       background: #2c5f2d;
       color: #f5efe6;
       padding: 1.2rem 0;
       box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
     .header-flex {
@@ -40,6 +49,7 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
+      gap: 0.8rem;
     }
 
     .logo h1 {
@@ -60,32 +70,87 @@
       display: flex;
       gap: 2rem;
       font-weight: 500;
+      flex-wrap: wrap;
     }
     .nav-links a {
       color: #f5efe6;
       text-decoration: none;
-      transition: 0.2s;
+      transition: 0.3s;
       border-bottom: 2px solid transparent;
       padding-bottom: 4px;
     }
     .nav-links a:hover {
       border-bottom-color: #f5c542;
       color: #f5c542;
+      transform: scale(1.05);
     }
 
-    /* BANNIÈRE */
+    /* ===== HORLOGE DANS HEADER ===== */
+    .clock-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.08);
+      padding: 6px 18px 6px 14px;
+      border-radius: 60px;
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(2px);
+    }
+    .clock-wrapper i {
+      color: #f5c542;
+      font-size: 1.2rem;
+    }
+    #horloge {
+      font-family: 'Courier New', monospace;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #f5efe6;
+      min-width: 130px;
+      text-align: center;
+    }
+    .clock-wrapper .liege {
+      font-size: 0.75rem;
+      opacity: 0.7;
+      border-left: 1px solid rgba(255,255,255,0.2);
+      padding-left: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .clock-wrapper .liege i {
+      font-size: 0.9rem;
+      color: #f5c542;
+    }
+
+    /* ===== BANNIÈRE ===== */
     .hero {
       background: linear-gradient(135deg, #3d7a3e, #1f3f20);
       color: white;
       padding: 3.5rem 0;
       margin-bottom: 2.5rem;
       border-radius: 0 0 40px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '\f1bb';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      right: -20px;
+      bottom: -30px;
+      font-size: 12rem;
+      opacity: 0.04;
+      color: #f5c542;
     }
     .hero-content {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      position: relative;
+      z-index: 2;
     }
     .hero-text {
       flex: 1 1 300px;
@@ -114,7 +179,7 @@
       padding: 0.8rem 2.2rem;
       border-radius: 60px;
       text-decoration: none;
-      transition: 0.2s;
+      transition: 0.3s;
       border: 2px solid transparent;
       box-shadow: 0 4px 8px rgba(0,0,0,0.1);
     }
@@ -123,21 +188,24 @@
     }
     .btn:hover {
       background: #e0b03a;
-      transform: scale(1.02);
+      transform: scale(1.04) translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
     }
 
     .hero-image {
-      flex: 1 1 250px;
+      flex: 1 1 200px;
       text-align: center;
       font-size: 6rem;
       color: #f5c542;
       opacity: 0.9;
+      animation: pulse 3s infinite alternate;
     }
-    .hero-image i {
-      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.2));
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.05); opacity: 1; }
     }
 
-    /* SECTIONS */
+    /* ===== SECTIONS ===== */
     section {
       margin-bottom: 4rem;
     }
@@ -163,7 +231,7 @@
       border-radius: 4px;
     }
 
-    /* CARTES PRODUITS (vente) */
+    /* ===== PRODUITS ===== */
     .grid-produits {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -176,18 +244,24 @@
       padding: 1.8rem 1.2rem;
       text-align: center;
       box-shadow: 0 10px 20px rgba(0,0,0,0.04);
-      transition: 0.25s ease;
+      transition: 0.3s ease;
       border: 1px solid #ede8dd;
+      cursor: default;
     }
     .carte-produit:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 30px rgba(44, 95, 45, 0.12);
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 24px 36px rgba(44, 95, 45, 0.13);
       border-color: #c8b79b;
     }
     .carte-produit i {
       font-size: 3.2rem;
       color: #2c5f2d;
       margin-bottom: 0.6rem;
+      transition: 0.3s;
+    }
+    .carte-produit:hover i {
+      transform: rotate(6deg) scale(1.1);
+      color: #f5c542;
     }
     .carte-produit h3 {
       font-size: 1.6rem;
@@ -214,7 +288,7 @@
       display: inline-block;
     }
 
-    /* TRANSFORMATION */
+    /* ===== SERVICES TRANSFORMATION ===== */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -226,9 +300,14 @@
       border-radius: 28px;
       padding: 2rem 1.5rem;
       text-align: center;
-      transition: 0.2s;
+      transition: 0.3s;
       border: 1px solid #f0eadf;
       box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 28px rgba(0,0,0,0.06);
+      border-color: #d4c9b5;
     }
     .service-card i {
       font-size: 2.8rem;
@@ -237,6 +316,12 @@
       padding: 16px;
       border-radius: 60px;
       margin-bottom: 1rem;
+      transition: 0.3s;
+    }
+    .service-card:hover i {
+      background: #2c5f2d;
+      color: #f5efe6;
+      transform: rotate(8deg);
     }
     .service-card h3 {
       font-size: 1.4rem;
@@ -246,7 +331,7 @@
       color: #4d4840;
     }
 
-    /* ENGAGEMENT */
+    /* ===== ENGAGEMENT ===== */
     .engagement {
       background: #ede8dd;
       border-radius: 40px;
@@ -260,6 +345,10 @@
     .engagement-item {
       text-align: center;
       flex: 1 1 150px;
+      transition: 0.3s;
+    }
+    .engagement-item:hover {
+      transform: scale(1.03);
     }
     .engagement-item i {
       font-size: 2.8rem;
@@ -267,6 +356,11 @@
       background: white;
       padding: 14px;
       border-radius: 50%;
+      transition: 0.3s;
+    }
+    .engagement-item:hover i {
+      background: #f5c542;
+      color: #1f3f20;
     }
     .engagement-item h4 {
       margin-top: 0.5rem;
@@ -276,7 +370,29 @@
       color: #3f3a30;
     }
 
-    /* CONTACT / FOOTER */
+    /* ===== COMPTEUR DE VISITE (dynamique) ===== */
+    .visite-counter {
+      text-align: center;
+      margin: 1.5rem 0 0.5rem;
+      font-size: 0.95rem;
+      color: #5f5a4f;
+      background: #f5efe6;
+      padding: 10px 20px;
+      border-radius: 60px;
+      display: inline-block;
+      backdrop-filter: blur(4px);
+      border: 1px solid #e0d6c5;
+    }
+    .visite-counter i {
+      color: #2c5f2d;
+      margin-right: 8px;
+    }
+    .visite-counter span {
+      font-weight: 700;
+      color: #2c5f2d;
+    }
+
+    /* ===== FOOTER ===== */
     .contact-section {
       background: #2c5f2d;
       color: #f5efe6;
@@ -315,15 +431,23 @@
       font-size: 0.95rem;
       opacity: 0.8;
     }
+    .footer-bottom i {
+      color: #f5c542;
+    }
 
-    /* RESPONSIVE */
+    /* ===== RESPONSIVE ===== */
     @media (max-width: 750px) {
       .header-flex {
         flex-direction: column;
-        gap: 0.8rem;
+        align-items: stretch;
+      }
+      .clock-wrapper {
+        justify-content: center;
+        margin-top: 4px;
+        width: fit-content;
+        align-self: center;
       }
       .nav-links {
-        flex-wrap: wrap;
         justify-content: center;
         gap: 1.2rem;
       }
@@ -342,16 +466,32 @@
       .btn {
         padding: 0.6rem 1.6rem;
       }
+      .clock-wrapper {
+        font-size: 0.9rem;
+        padding: 4px 12px;
+      }
+      #horloge {
+        font-size: 1rem;
+        min-width: 100px;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- HEADER -->
+  <!-- ===== HEADER ===== -->
   <header>
     <div class="container header-flex">
       <div class="logo">
-        <h1><i class="fas fa-seedling"></i>Grain d'Or <span>| céréales</span></h1>
+        <h1><i class="fas fa-seedling"></i>Grain d'Or <span>| Banfora</span></h1>
       </div>
+
+      <!-- HORLOGE DYNAMIQUE – fuseau Burkina (Africa/Ouagadougou) -->
+      <div class="clock-wrapper">
+        <i class="fas fa-clock"></i>
+        <span id="horloge">--:--:--</span>
+        <span class="liege"><i class="fas fa-location-dot"></i> Burkina</span>
+      </div>
+
       <div class="nav-links">
         <a href="#vente">Vente</a>
         <a href="#transformation">Transformation</a>
@@ -361,12 +501,12 @@
     </div>
   </header>
 
-  <!-- BANNIÈRE -->
+  <!-- ===== BANNIÈRE ===== -->
   <section class="hero">
     <div class="container hero-content">
       <div class="hero-text">
         <h2><i class="fas fa-wheat-awn"></i> Du grain à la table</h2>
-        <p>Vente directe de céréales de qualité et transformation artisanale pour révéler le meilleur de chaque graine.</p>
+        <p>Vente directe de céréales de qualité et transformation artisanale à Banfora, au cœur du Burkina Faso.</p>
         <a href="#vente" class="btn"><i class="fas fa-shopping-bag"></i> Découvrir nos produits</a>
       </div>
       <div class="hero-image">
@@ -375,42 +515,49 @@
     </div>
   </section>
 
-  <!-- SECTION VENTE -->
+  <!-- ===== COMPTEUR DE VISITE (simulé) ===== -->
+  <div class="container" style="display: flex; justify-content: center;">
+    <div class="visite-counter">
+      <i class="fas fa-eye"></i> Visiteurs aujourd'hui : <span id="visiteCompteur">0</span>
+    </div>
+  </div>
+
+  <!-- ===== SECTION VENTE ===== -->
   <section id="vente" class="container">
     <h2 class="section-title"><i class="fas fa-store"></i> Nos céréales à la vente</h2>
     <div class="grid-produits">
       <div class="carte-produit">
         <i class="fas fa-seedling"></i>
         <h3>Blé tendre</h3>
-        <div class="prix">3.90 € / kg</div>
+        <div class="prix">3 900 FCFA / kg</div>
         <p>Farine panifiable, riche en gluten. Idéal pour pains et pâtisseries.</p>
         <span class="badge"><i class="fas fa-tag"></i> 5 kg min.</span>
       </div>
       <div class="carte-produit">
         <i class="fas fa-corn"></i>
         <h3>Maïs doré</h3>
-        <div class="prix">4.20 € / kg</div>
+        <div class="prix">4 200 FCFA / kg</div>
         <p>Maïs non OGM, sec et brillant. Parfait pour polenta, galettes ou mouture.</p>
         <span class="badge"><i class="fas fa-tag"></i> 2 kg min.</span>
       </div>
       <div class="carte-produit">
         <i class="fas fa-plant-wheat"></i>
         <h3>Épeautre</h3>
-        <div class="prix">5.50 € / kg</div>
+        <div class="prix">5 500 FCFA / kg</div>
         <p>Ancestral, saveur noisettée. Riche en protéines et faible en gluten.</p>
         <span class="badge"><i class="fas fa-tag"></i> 1 kg min.</span>
       </div>
       <div class="carte-produit">
         <i class="fas fa-grain"></i>
         <h3>Sarrasin</h3>
-        <div class="prix">4.80 € / kg</div>
+        <div class="prix">4 800 FCFA / kg</div>
         <p>Faux-céréale sans gluten, goût rustique. Pour galettes ou farine.</p>
         <span class="badge"><i class="fas fa-tag"></i> 1 kg min.</span>
       </div>
     </div>
   </section>
 
-  <!-- SECTION TRANSFORMATION -->
+  <!-- ===== TRANSFORMATION ===== -->
   <section id="transformation" class="container">
     <h2 class="section-title"><i class="fas fa-gear"></i> Transformation de nos céréales</h2>
     <div class="services-grid">
@@ -437,7 +584,7 @@
     </div>
   </section>
 
-  <!-- ENGAGEMENTS / VALEURS -->
+  <!-- ===== ENGAGEMENTS ===== -->
   <section id="engagements" class="container">
     <h2 class="section-title"><i class="fas fa-hand-holding-heart"></i> Nos engagements</h2>
     <div class="engagement">
@@ -459,25 +606,84 @@
     </div>
   </section>
 
-  <!-- CONTACT / FOOTER -->
+  <!-- ===== FOOTER / CONTACT ===== -->
   <footer id="contact" class="contact-section">
     <div class="container">
       <div class="contact-flex">
         <div class="contact-info">
           <h3><i class="fas fa-phone-alt"></i> Contactez-nous</h3>
-          <p>Nous répondons du lundi au vendredi.</p>
+          <p>Nous répondons du lundi au vendredi, de 8h à 18h (heure du Burkina).</p>
         </div>
         <div class="contact-details">
-          <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
-          <p><i class="fas fa-envelope"></i> contact@graindor-cereales.fr</p>
-          <p><i class="fas fa-map-pin"></i> 12 rue des Moissons, 75000 Paris</p>
+          <p><i class="fas fa-phone"></i> +226 70 12 34 56</p>
+          <p><i class="fas fa-envelope"></i> contact@graindor.bf</p>
+          <p><i class="fas fa-map-pin"></i> Banfora, Cascades, Burkina Faso</p>
         </div>
       </div>
       <div class="footer-bottom">
-        <p><i class="fas fa-copyright"></i> 2026 Grain d'Or – Vente & transformation de céréales. Tous droits réservés.</p>
+        <p><i class="fas fa-copyright"></i> 2026 Grain d'Or – Banfora. Tous droits réservés.</p>
         <p style="margin-top: 6px; font-size: 0.85rem;"><i class="fas fa-wheat-awn"></i> Du champ à l'assiette, avec passion.</p>
       </div>
     </div>
   </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    (function() {
+      'use strict';
+
+      // ----- 1. HORLOGE DYNAMIQUE (fuseau Burkina Faso) -----
+      const horlogeElement = document.getElementById('horloge');
+
+      function updateClock() {
+        const now = new Date();
+        // Format heure locale (Africa/Ouagadougou = UTC+0 en hiver, UTC+0 toute l'année)
+        // On utilise toLocaleTimeString avec le fuseau 'Africa/Ouagadougou'
+        const timeStr = now.toLocaleTimeString('fr-FR', {
+          timeZone: 'Africa/Ouagadougou',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+        horlogeElement.textContent = timeStr;
+      }
+
+      // Mise à jour chaque seconde
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // ----- 2. COMPTEUR DE VISITE (simulé / incrémenté) -----
+      const compteurSpan = document.getElementById('visiteCompteur');
+
+      // On récupère la valeur stockée dans sessionStorage pour garder une cohérence par onglet
+      let compteur = parseInt(sessionStorage.getItem('visiteCompteur')) || 0;
+
+      // Incrémenter une seule fois par session (rechargement de la page)
+      if (!sessionStorage.getItem('visiteCompteurIncremente')) {
+        compteur += 1;
+        sessionStorage.setItem('visiteCompteur', compteur);
+        sessionStorage.setItem('visiteCompteurIncremente', 'true');
+      } else {
+        // Si déjà incrémenté, on récupère la valeur
+        compteur = parseInt(sessionStorage.getItem('visiteCompteur')) || 0;
+      }
+
+      // Afficher le compteur
+      compteurSpan.textContent = compteur;
+
+      // ----- 3. PETIT RAFFRAICHISSEMENT D'AMBIANCE : le compteur s'actualise toutes les 10s (simule un flux) -----
+      // On simule un petit +1 toutes les 10 secondes pour rendre le site plus "vivant" (optionnel)
+      setInterval(function() {
+        let current = parseInt(compteurSpan.textContent) || 0;
+        // On ajoute un petit 1 aléatoire (de 0 à 2) pour simuler du trafic
+        const increment = Math.floor(Math.random() * 3); // 0,1,2
+        current += increment;
+        compteurSpan.textContent = current;
+        // On sauvegarde dans sessionStorage pour persister
+        sessionStorage.setItem('visiteCompteur', current);
+      }, 10000); // toutes les 10 secondes
+
+    })();
+  </script>
 </body>
 </html>
