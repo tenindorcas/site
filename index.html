@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grain d'Or – Vente & Transformation de Céréales</title>
+  <!-- Font Awesome pour icônes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* RESET & BASE */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #fbf7f0;
+      color: #2d2a24;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* EN-TÊTE */
+    header {
+      background: #2c5f2d;
+      color: #f5efe6;
+      padding: 1.2rem 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    .logo i {
+      color: #f5c542;
+      margin-right: 8px;
+    }
+    .logo span {
+      font-weight: 300;
+      color: #d4c9b5;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: #f5efe6;
+      text-decoration: none;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-links a:hover {
+      border-bottom-color: #f5c542;
+      color: #f5c542;
+    }
+
+    /* BANNIÈRE */
+    .hero {
+      background: linear-gradient(135deg, #3d7a3e, #1f3f20);
+      color: white;
+      padding: 3.5rem 0;
+      margin-bottom: 2.5rem;
+      border-radius: 0 0 40px 40px;
+    }
+    .hero-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hero-text {
+      flex: 1 1 300px;
+    }
+    .hero-text h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero-text h2 i {
+      color: #f5c542;
+      margin-right: 6px;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 500px;
+      margin-bottom: 1.8rem;
+    }
+    .btn {
+      display: inline-block;
+      background: #f5c542;
+      color: #1f3f20;
+      font-weight: 600;
+      padding: 0.8rem 2.2rem;
+      border-radius: 60px;
+      text-decoration: none;
+      transition: 0.2s;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .btn i {
+      margin-right: 8px;
+    }
+    .btn:hover {
+      background: #e0b03a;
+      transform: scale(1.02);
+    }
+
+    .hero-image {
+      flex: 1 1 250px;
+      text-align: center;
+      font-size: 6rem;
+      color: #f5c542;
+      opacity: 0.9;
+    }
+    .hero-image i {
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.2));
+    }
+
+    /* SECTIONS */
+    section {
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .section-title i {
+      color: #2c5f2d;
+      margin-right: 12px;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: #f5c542;
+      margin: 12px auto 0;
+      border-radius: 4px;
+    }
+
+    /* CARTES PRODUITS (vente) */
+    .grid-produits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+
+    .carte-produit {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.04);
+      transition: 0.25s ease;
+      border: 1px solid #ede8dd;
+    }
+    .carte-produit:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px rgba(44, 95, 45, 0.12);
+      border-color: #c8b79b;
+    }
+    .carte-produit i {
+      font-size: 3.2rem;
+      color: #2c5f2d;
+      margin-bottom: 0.6rem;
+    }
+    .carte-produit h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+    }
+    .carte-produit .prix {
+      font-weight: 600;
+      color: #2c5f2d;
+      font-size: 1.3rem;
+      margin: 0.4rem 0;
+    }
+    .carte-produit p {
+      color: #5f5a4f;
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+    }
+    .badge {
+      background: #f5efe6;
+      padding: 0.25rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #2d2a24;
+      display: inline-block;
+    }
+
+    /* TRANSFORMATION */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: 0.2s;
+      border: 1px solid #f0eadf;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+    .service-card i {
+      font-size: 2.8rem;
+      color: #f5c542;
+      background: #f5efe6;
+      padding: 16px;
+      border-radius: 60px;
+      margin-bottom: 1rem;
+    }
+    .service-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .service-card p {
+      color: #4d4840;
+    }
+
+    /* ENGAGEMENT */
+    .engagement {
+      background: #ede8dd;
+      border-radius: 40px;
+      padding: 3rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 2rem;
+      align-items: center;
+    }
+    .engagement-item {
+      text-align: center;
+      flex: 1 1 150px;
+    }
+    .engagement-item i {
+      font-size: 2.8rem;
+      color: #2c5f2d;
+      background: white;
+      padding: 14px;
+      border-radius: 50%;
+    }
+    .engagement-item h4 {
+      margin-top: 0.5rem;
+      font-size: 1.3rem;
+    }
+    .engagement-item p {
+      color: #3f3a30;
+    }
+
+    /* CONTACT / FOOTER */
+    .contact-section {
+      background: #2c5f2d;
+      color: #f5efe6;
+      border-radius: 40px 40px 0 0;
+      padding: 3rem 2rem;
+      margin-top: 2rem;
+    }
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    .contact-info h3 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .contact-info i {
+      color: #f5c542;
+      margin-right: 10px;
+    }
+    .contact-details p {
+      margin: 0.3rem 0;
+      font-size: 1.1rem;
+    }
+    .contact-details i {
+      width: 28px;
+      color: #f5c542;
+    }
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #3f7540;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      opacity: 0.8;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 750px) {
+      .header-flex {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.2rem;
+      }
+      .hero-text h2 {
+        font-size: 2.2rem;
+      }
+      .hero-image {
+        font-size: 4rem;
+        margin-top: 1rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .btn {
+        padding: 0.6rem 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container header-flex">
+      <div class="logo">
+        <h1><i class="fas fa-seedling"></i>Grain d'Or <span>| céréales</span></h1>
+      </div>
+      <div class="nav-links">
+        <a href="#vente">Vente</a>
+        <a href="#transformation">Transformation</a>
+        <a href="#engagements">Engagements</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNIÈRE -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <h2><i class="fas fa-wheat-awn"></i> Du grain à la table</h2>
+        <p>Vente directe de céréales de qualité et transformation artisanale pour révéler le meilleur de chaque graine.</p>
+        <a href="#vente" class="btn"><i class="fas fa-shopping-bag"></i> Découvrir nos produits</a>
+      </div>
+      <div class="hero-image">
+        <i class="fas fa-wheat-awn-circle"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION VENTE -->
+  <section id="vente" class="container">
+    <h2 class="section-title"><i class="fas fa-store"></i> Nos céréales à la vente</h2>
+    <div class="grid-produits">
+      <div class="carte-produit">
+        <i class="fas fa-seedling"></i>
+        <h3>Blé tendre</h3>
+        <div class="prix">3.90 € / kg</div>
+        <p>Farine panifiable, riche en gluten. Idéal pour pains et pâtisseries.</p>
+        <span class="badge"><i class="fas fa-tag"></i> 5 kg min.</span>
+      </div>
+      <div class="carte-produit">
+        <i class="fas fa-corn"></i>
+        <h3>Maïs doré</h3>
+        <div class="prix">4.20 € / kg</div>
+        <p>Maïs non OGM, sec et brillant. Parfait pour polenta, galettes ou mouture.</p>
+        <span class="badge"><i class="fas fa-tag"></i> 2 kg min.</span>
+      </div>
+      <div class="carte-produit">
+        <i class="fas fa-plant-wheat"></i>
+        <h3>Épeautre</h3>
+        <div class="prix">5.50 € / kg</div>
+        <p>Ancestral, saveur noisettée. Riche en protéines et faible en gluten.</p>
+        <span class="badge"><i class="fas fa-tag"></i> 1 kg min.</span>
+      </div>
+      <div class="carte-produit">
+        <i class="fas fa-grain"></i>
+        <h3>Sarrasin</h3>
+        <div class="prix">4.80 € / kg</div>
+        <p>Faux-céréale sans gluten, goût rustique. Pour galettes ou farine.</p>
+        <span class="badge"><i class="fas fa-tag"></i> 1 kg min.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION TRANSFORMATION -->
+  <section id="transformation" class="container">
+    <h2 class="section-title"><i class="fas fa-gear"></i> Transformation de nos céréales</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <i class="fas fa-mill"></i>
+        <h3>Meunerie sur mesure</h3>
+        <p>Mouture à la meule de pierre. Farines complètes, semi-complètes ou blanches selon votre besoin.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-hand-sparkles"></i>
+        <h3>Floconnage & torréfaction</h3>
+        <p>Flocons d'avoine, d'épeautre ou de sarrasin. Torréfaction légère pour des notes toastées.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-bread-slice"></i>
+        <h3>Préparation de mixes</h3>
+        <p>Assemblages personnalisés pour pains, bières ou pâtisseries. Conseils d'utilisation.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-box-open"></i>
+        <h3>Conditionnement</h3>
+        <p>Emballage sous vide, sacs kraft ou bocaux. Fraîcheur et traçabilité garanties.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGAGEMENTS / VALEURS -->
+  <section id="engagements" class="container">
+    <h2 class="section-title"><i class="fas fa-hand-holding-heart"></i> Nos engagements</h2>
+    <div class="engagement">
+      <div class="engagement-item">
+        <i class="fas fa-leaf"></i>
+        <h4>Agriculture durable</h4>
+        <p>Partenariats avec des producteurs locaux, sans OGM.</p>
+      </div>
+      <div class="engagement-item">
+        <i class="fas fa-trophy"></i>
+        <h4>Qualité & fraîcheur</h4>
+        <p>Stockage maîtrisé et transformation à la demande.</p>
+      </div>
+      <div class="engagement-item">
+        <i class="fas fa-people-arrows"></i>
+        <h4>Circuits courts</h4>
+        <p>De la ferme à votre table, transparence totale.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <footer id="contact" class="contact-section">
+    <div class="container">
+      <div class="contact-flex">
+        <div class="contact-info">
+          <h3><i class="fas fa-phone-alt"></i> Contactez-nous</h3>
+          <p>Nous répondons du lundi au vendredi.</p>
+        </div>
+        <div class="contact-details">
+          <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+          <p><i class="fas fa-envelope"></i> contact@graindor-cereales.fr</p>
+          <p><i class="fas fa-map-pin"></i> 12 rue des Moissons, 75000 Paris</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p><i class="fas fa-copyright"></i> 2026 Grain d'Or – Vente & transformation de céréales. Tous droits réservés.</p>
+        <p style="margin-top: 6px; font-size: 0.85rem;"><i class="fas fa-wheat-awn"></i> Du champ à l'assiette, avec passion.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
